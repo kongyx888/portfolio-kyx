@@ -79,8 +79,11 @@ const portfolioCategories = [
         en: 'VIDEO PRODUCTION',
         cover: '/assets/cover-video-silver-v2.png',
         description: 'AI 辅助视频制作，从脚本到成片交付。',
-        displayNumber: '—',
+        displayNumber: '01',
         displayUnit: 'VIDEOS',
+        items: [
+          { kind: 'video', title: '韦斯安德森风圣诞短片', tag: 'AI FILM', src: '/assets/ai-video/wes-anderson-christmas.mp4' },
+        ],
       },
       {
         title: '其他AI作品',
@@ -571,10 +574,17 @@ function App() {
                             {group.items?.length ? (
                               <div className="ai-image-grid">
                                 {group.items.map((item) => (
-                                  <a className="ai-image-item" key={item.src} href={item.src} target="_blank" rel="noreferrer">
-                                    <img src={item.src} alt={item.title} />
-                                    <span>{item.title}</span>
-                                  </a>
+                                  item.kind === 'video' ? (
+                                    <article className="ai-video-item" key={item.src}>
+                                      <video controls preload="metadata" playsInline src={item.src} />
+                                      <div><span>{item.tag}</span><h4>{item.title}</h4></div>
+                                    </article>
+                                  ) : (
+                                    <a className="ai-image-item" key={item.src} href={item.src} target="_blank" rel="noreferrer">
+                                      <img src={item.src} alt={item.title} />
+                                      <span>{item.title}</span>
+                                    </a>
+                                  )
                                 ))}
                               </div>
                             ) : (
