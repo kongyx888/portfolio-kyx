@@ -7,6 +7,9 @@ gsap.registerPlugin(ScrollTrigger)
 const CONTACT_PHONE = '18597889391'
 const CONTACT_EMAIL = '19855959173@163.com'
 
+// 视频走 GitHub raw：Cloudflare Pages 对 mp4 不返回 206 且传输慢，导致播放器一直转圈
+const VIDEO_BASE = 'https://raw.githubusercontent.com/kongyx888/portfolio-kyx/main/public'
+
 const portfolioCategories = [
   {
     id: 'video',
@@ -18,14 +21,14 @@ const portfolioCategories = [
     description: '知识科普、行业数据、口播与氛围短片，从节奏设计到成片交付。',
     cover: '/assets/cover-video-silver-v2.png',
     works: [
-      { kind: 'video', title: '蔚来第三季度各省市终端销量', tag: 'DATA VISUAL', src: '/assets/portfolio/video/nio-q3-regional-sales.mp4' },
-      { kind: 'video', title: '新能源库存电池现象科普', tag: 'EXPLAINER', src: '/assets/portfolio/video/ev-battery-inventory-explainer.mp4' },
-      { kind: 'video', title: '萤火虫新车机游戏上线', tag: 'PRODUCT', src: '/assets/portfolio/video/firefly-in-car-game.mp4' },
-      { kind: 'video', title: '人物口播短视频 01', tag: 'TALKING HEAD', src: '/assets/portfolio/video/talk-01.mp4' },
-      { kind: 'video', title: '人物口播短视频 02', tag: 'TALKING HEAD', src: '/assets/portfolio/video/talk-02.mp4' },
-      { kind: 'video', title: '网感高考辅导视频', tag: 'EDUCATION', src: '/assets/portfolio/video/exam-tutor.mp4' },
-      { kind: 'video', title: '英语辅导视频', tag: 'EDUCATION', src: '/assets/portfolio/video/english-tutor.mp4' },
-      { kind: 'video', title: '氛围感风景短片', tag: 'ATMOSPHERE', src: '/assets/portfolio/video/atmosphere.mp4' },
+      { kind: 'video', title: '蔚来第三季度各省市终端销量', tag: 'DATA VISUAL', src: `${VIDEO_BASE}/assets/portfolio/video/nio-q3-regional-sales.mp4` },
+      { kind: 'video', title: '新能源库存电池现象科普', tag: 'EXPLAINER', src: `${VIDEO_BASE}/assets/portfolio/video/ev-battery-inventory-explainer.mp4` },
+      { kind: 'video', title: '萤火虫新车机游戏上线', tag: 'PRODUCT', src: `${VIDEO_BASE}/assets/portfolio/video/firefly-in-car-game.mp4` },
+      { kind: 'video', title: '人物口播短视频 01', tag: 'TALKING HEAD', src: `${VIDEO_BASE}/assets/portfolio/video/talk-01.mp4` },
+      { kind: 'video', title: '人物口播短视频 02', tag: 'TALKING HEAD', src: `${VIDEO_BASE}/assets/portfolio/video/talk-02.mp4` },
+      { kind: 'video', title: '网感高考辅导视频', tag: 'EDUCATION', src: `${VIDEO_BASE}/assets/portfolio/video/exam-tutor.mp4` },
+      { kind: 'video', title: '英语辅导视频', tag: 'EDUCATION', src: `${VIDEO_BASE}/assets/portfolio/video/english-tutor.mp4` },
+      { kind: 'video', title: '氛围感风景短片', tag: 'ATMOSPHERE', src: `${VIDEO_BASE}/assets/portfolio/video/atmosphere.mp4` },
     ],
   },
   {
@@ -82,7 +85,7 @@ const portfolioCategories = [
         displayNumber: '01',
         displayUnit: 'VIDEOS',
         items: [
-          { kind: 'video', title: '韦斯安德森风圣诞短片', tag: 'AI FILM', src: '/assets/ai-video/wes-anderson-christmas-v2.mp4' },
+          { kind: 'video', title: '韦斯安德森风圣诞短片', tag: 'AI FILM', src: `${VIDEO_BASE}/assets/ai-video/wes-anderson-christmas-v2.mp4` },
         ],
       },
       {
