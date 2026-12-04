@@ -95,7 +95,7 @@ const portfolioCategories = [
         items: [
           {
             kind: 'skill',
-            title: '把照片转化为迪士尼公主动画电影风格',
+            title: '把照片转化为迪士尼公主动画电影风格的AI Skill',
             en: 'FAIRY TALE PHOTO · AI SKILL',
             src: '/assets/ai-skill/fairy-tale-princess.jpg',
             url: 'https://github.com/kongyx888/fairy-tale-photo',
