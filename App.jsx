@@ -1,8 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const CONTACT_PHONE = '18597889391'
+const CONTACT_EMAIL = '19855959173@163.com'
 
 const portfolioCategories = [
   {
@@ -12,9 +15,12 @@ const portfolioCategories = [
     title: '视频剪辑',
     displayNumber: '01',
     displayUnit: 'VIDEOS',
-    description: '口播、知识辅导与氛围短片，从节奏设计到成片交付。',
+    description: '知识科普、行业数据、口播与氛围短片，从节奏设计到成片交付。',
     cover: '/assets/cover-video-silver-v2.png',
     works: [
+      { kind: 'video', title: '蔚来第三季度各省市终端销量', tag: 'DATA VISUAL', src: '/assets/portfolio/video/nio-q3-regional-sales.mp4' },
+      { kind: 'video', title: '新能源库存电池现象科普', tag: 'EXPLAINER', src: '/assets/portfolio/video/ev-battery-inventory-explainer.mp4' },
+      { kind: 'video', title: '萤火虫新车机游戏上线', tag: 'PRODUCT', src: '/assets/portfolio/video/firefly-in-car-game.mp4' },
       { kind: 'video', title: '人物口播短视频 01', tag: 'TALKING HEAD', src: '/assets/portfolio/video/talk-01.mp4' },
       { kind: 'video', title: '人物口播短视频 02', tag: 'TALKING HEAD', src: '/assets/portfolio/video/talk-02.mp4' },
       { kind: 'video', title: '网感高考辅导视频', tag: 'EDUCATION', src: '/assets/portfolio/video/exam-tutor.mp4' },
@@ -41,30 +47,63 @@ const portfolioCategories = [
     ],
   },
   {
-    id: 'social',
+    id: 'ai',
     no: '03',
-    en: 'SOCIAL MEDIA',
-    title: '账号运营',
+    en: 'AIGC',
+    title: 'AI作品集',
     displayNumber: '03',
     displayUnit: 'CASES',
-    description: '跨平台选题与内容生产，用结果验证内容策略。',
+    description: 'AI图片设计/AI视频制作/AI skill，用AIGC完成创意视觉表达和项目开发。',
     cover: '/assets/cover-social-silver-v2.png',
-    works: [
-      { kind: 'link', title: '小红书图文内容', platform: 'XIAOHONGSHU', metric: '13 万浏览', url: 'https://www.xiaohongshu.com/explore/6161a6440000000021037ac8' },
-      { kind: 'link', title: 'B 站游戏区视频', platform: 'BILIBILI', metric: '10.3 万播放', url: 'https://www.bilibili.com/video/BV1SZhpenEbj/' },
-      { kind: 'link', title: '抖音短视频', platform: 'DOUYIN', metric: '2.1 万播放', url: 'https://www.douyin.com/user/self?modal_id=7557593885170502951' },
-      { kind: 'link', title: '知乎高赞回答', platform: 'ZHIHU', metric: '1829 赞同', url: 'https://www.zhihu.com/question/64646339/answer/489202148' },
+    groups: [
+      {
+        title: '图片设计',
+        en: 'IMAGE DESIGN',
+        cover: '/assets/ai-design/firefly-practical-cover.png',
+        description: 'AI 生成海报与视觉物料，覆盖车型营销与功能科普。',
+        displayNumber: '08',
+        displayUnit: 'POSTERS',
+        items: [
+          { title: '蔚来ES8 15万销量海报 3', src: '/assets/ai-design/nio-es8-sales-3.jpg' },
+          { title: '2026小车市场销量对比', src: '/assets/ai-design/small-car-sales.jpg' },
+          { title: '萤火虫闪崽宣传图', src: '/assets/ai-design/firefly-mascot.jpg' },
+          { title: '蔚来ES8 15万销量海报 5', src: '/assets/ai-design/nio-es8-sales-5.jpg' },
+          { title: '蔚来ES8 15万销量海报 2', src: '/assets/ai-design/nio-es8-sales-2.jpg' },
+          { title: '城市驾驶功能图鉴', src: '/assets/ai-design/urban-driving.jpg' },
+          { title: '萤火虫「用了不烧心」海报', src: '/assets/ai-design/firefly-practical.jpg' },
+          { title: '蔚来ES8 海报', src: '/assets/ai-design/nio-es8-poster.jpg' },
+        ],
+      },
+      {
+        title: '视频制作',
+        en: 'VIDEO PRODUCTION',
+        cover: '/assets/cover-video-silver-v2.png',
+        description: 'AI 辅助视频制作，从脚本到成片交付。',
+        displayNumber: '—',
+        displayUnit: 'VIDEOS',
+      },
+      {
+        title: '其他AI作品',
+        en: 'OTHER AI WORKS',
+        cover: '/assets/cover-social-silver-v2.png',
+        description: 'AI Skill 与创意实验作品。',
+        displayNumber: '—',
+        displayUnit: 'WORKS',
+      },
     ],
   },
 ]
 
 const strengths = [
-  { no: '01', title: '协会媒体市场营销', en: 'RX GLOBAL · B2B SALES', text: '开展行业市场调研与渠道资源分析，精准挖掘利基市场内高价值的协会、媒体及行业组织资源，结合展会定位、行业趋势及目标客户画像制定差异化营销策略，通过强调合作双方的业务重合度、匹配度以及合作能带来的丰富互益价值实现精准营销触达。全程跟进 B2B 营销完整流程，涵盖合作伙伴筛选、商务洽谈、方案策划、合同落地及长期维护，推动外部资源转化为展会推广及招商增长动力。聚焦 GMV 增长、招商 ROI 及客户生命周期价值提升，累计促成 18 家行业媒体及 12 家协会签约合作，有效提升招商效率与优质参展资源转化效率。' },
-  { no: '02', title: '全媒体矩阵运营与私域营销', en: 'RX GLOBAL · OMNICHANNEL', text: '围绕目标客户及行业用户需求开展私域内容营销与社群运营，通过持续输出行业资讯、展会动态及价值内容增强用户粘性，沉淀潜在客户资源，助力品牌曝光与招商转化。负责集团全触展与显示展官方公众号、视频号、抖音等全媒体平台的日常运营工作，统筹内容策划、账号更新及流量维护，每周总结数据并调整发布策略，策划的单条作品创账号播放峰值（2.5 万）。' },
-  { no: '03', title: '内容文案策划输出', en: 'RX GLOBAL · CONTENT', text: '持续追踪触控与显示行业的发展趋势及核心展会动态，深入挖掘行业热点与市场需求，输出高质量行业内容，强化品牌专业形象与行业影响力。结合热点事件与展会资源，策划推广展会新闻、展商推荐、展品推荐等营销内容，做好品牌营销的同时，提升客户触达与合作转化效率。' },
-  { no: '04', title: 'GEO 内容营销与品牌增长', en: '31 CONFERENCE · GEO', text: '在多个主流平台撰写针对 AI 大语言模型的 GEO 文章 100 余篇，内容被主流 AI 平台引用率达 80% 以上，有效提升品牌在 AI 问答及搜索场景中的曝光度与行业权威性。通过用户需求洞察与关键词策略分析，深入研究会展企业核心关注点，包括会展 ROI 分析工具、会展 CRM 系统、参会者画像分析、数字化营销解决方案等，结合 AI 平台高频搜索词及用户提问场景优化标题和内容结构，提升精准流量获取能力，推动潜在线索增长及商业合作转化。' },
-  { no: '05', title: '新媒体与视觉运营', en: '31 CONFERENCE · SOCIAL', text: '负责企业新媒体矩阵运营及私域用户触达，通过小红书内容策划、图文创作及数据监测分析，持续优化内容方向与用户互动策略；负责官方公众号内容运营、视觉排版及品牌形象优化。基于用户画像、内容数据反馈及互动指标（阅读量、转发率、互动率等）进行内容迭代，提高品牌触达效率，增强潜在客户认知与私域沉淀能力。' },
-  { no: '06', title: '行业研究沉淀', en: '31 CONFERENCE · RESEARCH', text: '撰写并成功中标会展业重要刊物的样刊；核对数万字《英富曼集团标杆案例深度研究报告》的数据与事实；独立完成《31 会议 2025 全年案例 PPT》（155 页）、《2025 会展数字化精彩合集》（53 页）等核心营销资料。通过市场营销视角提炼目标客户核心痛点，围绕企业数字化转型需求呈现一站式数字化会务解决方案，将行业洞察转化为品牌传播素材和销售赋能工具，提升销售线索转化能力。' },
+  { no: '01', title: '产品内容策划 | AI 产品营销', en: 'NIO · AI PRODUCT MARKETING', text: '负责飞书「口袋书」小程序的专业内容更新与宣传运营，针对蔚来、乐道 、萤火虫 firefly 不同车型受众进行内容差异化策划与撰写，覆盖“蔚来换电技术”、“冬季用车指南”、“蔚来ES8重走八年来时路”等专业内容；搭建汽车科普组图AI Skill，将底盘技术、磷酸铁锂电池、增程及插混等知识转化为漫画风组图，高效生成UGC视觉素材；' },
+  { no: '02', title: '视频内容编导 | 小红书＋B 站＋视频号＋抖音号', en: 'NIO · VIDEO CONTENT', text: '参与用车体验与行业数据等主题短视频，结合网络热梗和市场最新数据从选题、脚本、拍摄到剪辑的完整生产流程，月均参与产出 10+条短视频内容，支持多渠道内容分发，产出6条破3万＋播放爆款，其中2条用AI生图工具制作的海报内容播放量达6万＋。' },
+  { no: '03', title: '数据监测与复盘 | 多维表格', en: 'NIO · DATA REVIEW', text: '跟踪曝光、互动等核心指标，定期复盘内容表现及竞品案例，分析选题及内容形式的传播效果，并据此优化选题、呈现方式与分发策略。' },
+  { no: '04', title: '协会媒体市场营销', en: 'RX GLOBAL · B2B SALES', text: '开展行业市场调研与渠道资源分析，精准挖掘利基市场内高价值的协会、媒体及行业组织资源，结合展会定位、行业趋势及目标客户画像制定差异化营销策略，通过强调合作双方的业务重合度、匹配度以及合作能带来的丰富互益价值实现精准营销触达。全程跟进 B2B 营销完整流程，涵盖合作伙伴筛选、商务洽谈、方案策划、合同落地及长期维护，推动外部资源转化为展会推广及招商增长动力。聚焦 GMV 增长、招商 ROI 及客户生命周期价值提升，累计促成 18 家行业媒体及 12 家协会签约合作，有效提升招商效率与优质参展资源转化效率。' },
+  { no: '05', title: '全媒体矩阵运营与私域营销', en: 'RX GLOBAL · OMNICHANNEL', text: '围绕目标客户及行业用户需求开展私域内容营销与社群运营，通过持续输出行业资讯、展会动态及价值内容增强用户粘性，沉淀潜在客户资源，助力品牌曝光与招商转化。负责集团全触展与显示展官方公众号、视频号、抖音等全媒体平台的日常运营工作，统筹内容策划、账号更新及流量维护，每周总结数据并调整发布策略，策划的单条作品创账号播放峰值（3.5 万）。' },
+  { no: '06', title: '海外市场内容推广', en: 'RX GLOBAL · CONTENT', text: '负责主流海外社交媒体平台（Linkedln+YouTube+Twitter）内容的日常发布与账号维护，结合不同平台的内容生态、用户偏好及热点趋势，完成本地化适配、图文编辑与排版，拓展海外用户资源。' },
+  { no: '07', title: 'GEO 内容营销与品牌增长', en: '31 CONFERENCE · GEO', text: '在多个主流平台撰写针对 AI 大语言模型的 GEO 文章 100 余篇，内容被主流 AI 平台引用率达 80% 以上，有效提升品牌在 AI 问答及搜索场景中的曝光度与行业权威性。通过用户需求洞察与关键词策略分析，深入研究会展企业核心关注点，包括会展 ROI 分析工具、会展 CRM 系统、参会者画像分析、数字化营销解决方案等，结合 AI 平台高频搜索词及用户提问场景优化标题和内容结构，提升精准流量获取能力，推动潜在线索增长及商业合作转化。' },
+  { no: '08', title: '新媒体与视觉运营', en: '31 CONFERENCE · SOCIAL', text: '负责企业新媒体矩阵运营及私域用户触达，通过小红书内容策划、图文创作及数据监测分析，持续优化内容方向与用户互动策略；负责官方公众号内容运营、视觉排版及品牌形象优化。基于用户画像、内容数据反馈及互动指标（阅读量、转发率、互动率等）进行内容迭代，提高品牌触达效率，增强潜在客户认知与私域沉淀能力。' },
+  { no: '09', title: '行业研究沉淀', en: '31 CONFERENCE · RESEARCH', text: '撰写并成功中标会展业重要刊物的样刊；核对数万字《英富曼集团标杆案例深度研究报告》的数据与事实；独立完成《31 会议 2025 全年案例 PPT》（155 页）、《2025 会展数字化精彩合集》（53 页）等核心营销资料。通过市场营销视角提炼目标客户核心痛点，围绕企业数字化转型需求呈现一站式数字化会务解决方案，将行业洞察转化为品牌传播素材和销售赋能工具，提升销售线索转化能力。' },
 ]
 
 function usePortfolioMotion(rootRef) {
@@ -136,6 +175,17 @@ function usePortfolioMotion(rootRef) {
 
       gsap.utils.toArray('.motion-stagger').forEach((group) => {
         const items = Array.from(group.children)
+        // 首页作品卡片整组统一淡入，避免错峰位移导致三张卡片高低不齐
+        if (group.classList.contains('archive-grid')) {
+          gsap.from(items, {
+            autoAlpha: 0,
+            y: 26,
+            duration: .9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: group, start: 'top 84%', once: true },
+          })
+          return
+        }
         gsap.from(items, {
           y: 110,
           scale: .94,
@@ -179,10 +229,195 @@ function Arrow({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
+// 通用复制：现代 Clipboard API → execCommand 降级 → 选中文本供手动复制
+async function copyToClipboard(text, trigger) {
+  let copied = false
+
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text)
+      copied = true
+    } catch {
+      copied = false
+    }
+  }
+
+  if (!copied) {
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.top = '0'
+    textarea.style.left = '0'
+    textarea.style.width = '1px'
+    textarea.style.height = '1px'
+    textarea.style.padding = '0'
+    textarea.style.margin = '-1px'
+    textarea.style.overflow = 'hidden'
+    textarea.style.clip = 'rect(0, 0, 0, 0)'
+    textarea.style.border = '0'
+    textarea.style.outline = '0'
+    document.body.appendChild(textarea)
+    const selection = document.getSelection()
+    const savedRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null
+    try {
+      if (document.body.focus) document.body.focus()
+      textarea.focus({ preventScroll: true })
+      textarea.select()
+      textarea.setSelectionRange(0, text.length)
+      copied = document.execCommand('copy')
+    } catch {
+      copied = false
+    }
+    document.body.removeChild(textarea)
+    if (savedRange && selection) {
+      selection.removeAllRanges()
+      selection.addRange(savedRange)
+    }
+  }
+
+  if (copied) return 'success'
+
+  const wrap = trigger && trigger.closest ? trigger.closest('[data-copy-wrap]') : null
+  const valueEl = wrap && wrap.querySelector ? wrap.querySelector('[data-copy-target]') : null
+  if (valueEl && document.createRange && window.getSelection) {
+    const range = document.createRange()
+    range.selectNodeContents(valueEl)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    return 'select'
+  }
+  return 'error'
+}
+
+function ContactButton({ variant }) {
+  const wrapRef = useRef(null)
+  const copyTimerRef = useRef(null)
+  const [hovered, setHovered] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const [copyStatus, setCopyStatus] = useState(null)
+  const visible = hovered || pinned
+  const isHeader = variant === 'header'
+
+  useEffect(() => {
+    if (!visible) return undefined
+    const onPointerDown = (event) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) {
+        setHovered(false)
+        setPinned(false)
+      }
+    }
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setHovered(false)
+        setPinned(false)
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [visible])
+
+  useEffect(() => () => window.clearTimeout(copyTimerRef.current), [])
+
+  const copyContact = async (text, field, trigger) => {
+    const result = await copyToClipboard(text, trigger)
+    setCopyStatus(result === 'success' ? field : result)
+    window.clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = window.setTimeout(() => setCopyStatus(null), 2600)
+  }
+
+  return (
+    <div
+      className={`contact-cta-wrap ${isHeader ? 'header-contact-wrap' : ''}`}
+      ref={wrapRef}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false)
+      }}
+    >
+      <button
+        type="button"
+        className={isHeader ? 'header-contact' : 'contact-cta'}
+        aria-haspopup="dialog"
+        aria-expanded={visible}
+        onClick={() => {
+          if (pinned) {
+            setPinned(false)
+            setHovered(false)
+          } else {
+            setPinned(true)
+          }
+        }}
+      >
+        {isHeader ? <>LET'S TALK <Arrow /></> : <><span>和我聊聊</span><Arrow diagonal /></>}
+      </button>
+      <div className={`contact-popover ${visible ? 'visible' : ''}`} role="dialog" aria-label="联系方式" aria-hidden={!visible}>
+        <p className="contact-popover-title">CONTACT INFO</p>
+        <div className="contact-row" data-copy-wrap>
+          <span className="contact-row-label">电话</span>
+          <span className="contact-row-value" data-copy-target>{CONTACT_PHONE}</span>
+          <button type="button" className="copy-button" onClick={(event) => copyContact(CONTACT_PHONE, 'phone', event.currentTarget)} aria-label="复制电话号码">
+            {copyStatus === 'phone' ? '已复制' : '复制'}
+          </button>
+        </div>
+        <div className="contact-row" data-copy-wrap>
+          <span className="contact-row-label">邮箱</span>
+          <span className="contact-row-value" data-copy-target>{CONTACT_EMAIL}</span>
+          <button type="button" className="copy-button" onClick={(event) => copyContact(CONTACT_EMAIL, 'email', event.currentTarget)} aria-label="复制邮箱地址">
+            {copyStatus === 'email' ? '已复制' : '复制'}
+          </button>
+        </div>
+        {copyStatus === 'select' && <p className="contact-copy-error" role="status">已为你选中，按 Ctrl / ⌘ + C 复制</p>}
+        {copyStatus === 'error' && <p className="contact-copy-error" role="status">复制失败，请手动选择内容</p>}
+      </div>
+    </div>
+  )
+}
+
+function ContactLine({ text, href, label }) {
+  const [status, setStatus] = useState(null)
+  const timerRef = useRef(null)
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  const handleClick = async (event) => {
+    const result = await copyToClipboard(text, event.currentTarget)
+    setStatus(result)
+    window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setStatus(null), 2200)
+  }
+
+  const tip = status === 'success'
+    ? '已复制'
+    : status === 'select'
+      ? '已选中，按 Ctrl / ⌘ + C 复制'
+      : status === 'error'
+        ? '复制失败，请手动选择'
+        : '点击即可复制'
+
+  return (
+    <span className="contact-line-wrap" data-copy-wrap>
+      <button type="button" className="contact-line" onClick={handleClick} aria-label={`复制${label}`}>
+        <span className="contact-line-text" data-copy-target>{text}</span>
+        <Arrow diagonal />
+      </button>
+      <span className={`contact-line-tip ${status ? 'copied' : ''}`} role="status">{tip}</span>
+    </span>
+  )
+}
+
 function App() {
   const rootRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState(null)
+  const [activeAiGroup, setActiveAiGroup] = useState(null)
   usePortfolioMotion(rootRef)
 
   useEffect(() => {
@@ -201,6 +436,10 @@ function App() {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
+  }, [activeCategory])
+
+  useEffect(() => {
+    if (activeCategory !== 'ai') setActiveAiGroup(null)
   }, [activeCategory])
 
   const closeMenu = () => setMenuOpen(false)
@@ -232,7 +471,7 @@ function App() {
             <a href="#work" onClick={closeMenu}>精选项目</a>
             <a href="#strengths" onClick={closeMenu}>个人优势</a>
           </nav>
-          <a className="header-contact" href="mailto:19855959173@163.com">LET'S TALK <Arrow /></a>
+          <ContactButton variant="header" />
         </header>
 
         <div className="hero-content shell">
@@ -256,10 +495,10 @@ function App() {
           <div className="about-copy" data-reveal>
             <p className="mini-title">HELLO, I'M YIXUAN.</p>
             <h2 className="motion-heading">在专业内容与<br />真实增长之间，<br /><em>找到连接。</em></h2>
-            <p className="lead">湖南师范大学会展传播学硕士在读。拥有头部会展外企集团与龙头数字会展科技公司的市场运营经历，具备市场洞察、品牌营销及项目运营能力，擅长将行业洞察转化为内容、合作与品牌增长。</p>
+            <p className="lead">湖南师范大学传播学硕士在读。拥有知名大厂全球总部、头部会展外企集团与龙头数字会展科技公司的市场运营实习经历，具备专业内容制作、新媒体运营、市场洞察、AI产品营销、品牌传播、行业研究、商务洽谈及项目运营等能力，擅长将行业洞察转化为内容、合作与品牌增长。</p>
             <div className="contact-lines">
-              <a href="mailto:19855959173@163.com">19855959173@163.com <Arrow diagonal /></a>
-              <a href="tel:+8618597889391">+86 185 9788 9391 <Arrow diagonal /></a>
+              <ContactLine text={CONTACT_EMAIL} label="邮箱" />
+              <ContactLine text="+86 185 9788 9391" label="电话" />
             </div>
           </div>
         </div>
@@ -277,7 +516,7 @@ function App() {
           <div className="section-display" aria-hidden="true">PORTFOLIO</div>
           <div className="work-heading" data-reveal>
             <h2 className="motion-heading">个人作品集</h2>
-            <p>选择一个板块，查看对应的视频、视觉设计与账号运营案例。</p>
+            <p>选择一个板块，查看对应的视频、视觉设计与AI作品案例。</p>
           </div>
           <div className="archive-grid motion-stagger">
             {portfolioCategories.map((category) => (
@@ -305,36 +544,76 @@ function App() {
             <div className="portfolio-panel" key={activePortfolio.id} onMouseDown={(event) => event.stopPropagation()}>
               <div className="portfolio-panel-head">
                 <div><span>{activePortfolio.en}</span><h3>{activePortfolio.title}</h3></div>
-                <button onClick={() => setActiveCategory(null)} aria-label="关闭作品列表">CLOSE ×</button>
+                <button className="pill-action pill-close" onClick={() => setActiveCategory(null)} aria-label="关闭作品列表"><span>CLOSE</span><span aria-hidden="true">×</span></button>
               </div>
               <div className={`portfolio-gallery ${activePortfolio.id}`}>
-                {activePortfolio.works.map((item, index) => {
-                  if (item.kind === 'video') return (
-                    <article className="media-work" key={item.src}>
-                      <video controls preload="metadata" playsInline src={item.src} />
-                      <div><span>{String(index + 1).padStart(2, '0')} · {item.tag}</span><h4>{item.title}</h4></div>
-                    </article>
-                  )
-                  if (item.kind === 'image') return (
-                    <a className="media-work" key={item.src} href={item.src} target="_blank" rel="noreferrer">
-                      <img src={item.src} alt={item.title} />
-                      <div><span>{String(index + 1).padStart(2, '0')} · {item.tag}</span><h4>{item.title}</h4></div>
-                    </a>
-                  )
-                  if (item.kind === 'pdf') return (
-                    <a className="media-work pdf-work" key={item.src} href={item.src} target="_blank" rel="noreferrer">
-                      <img src={item.cover} alt="" />
-                      <div className="pdf-badge">PDF</div>
-                      <div><span>{String(index + 1).padStart(2, '0')} · {item.tag}</span><h4>{item.title}</h4></div>
-                    </a>
-                  )
-                  return (
-                    <a className="social-work" key={item.platform} href={item.url} target="_blank" rel="noreferrer">
-                      <span>{String(index + 1).padStart(2, '0')} · {item.platform}</span>
-                      <strong>{item.metric}</strong><h4>{item.title}</h4><Arrow diagonal />
-                    </a>
-                  )
-                })}
+                {activePortfolio.groups ? (
+                  activePortfolio.groups.map((group, groupIndex) => {
+                    const expanded = activeAiGroup === group.title
+                    return (
+                      <Fragment key={group.title}>
+                        <button
+                          className={`archive-card ai-group ${expanded ? 'expanded' : ''}`}
+                          onClick={() => setActiveAiGroup(expanded ? null : group.title)}
+                          aria-expanded={expanded}
+                        >
+                          <img src={group.cover} alt="" />
+                          <div className="archive-sheen" />
+                          <div className="archive-top"><span>{String(groupIndex + 1).padStart(2, '0')}</span><span>{group.en}</span></div>
+                          <div className="archive-bottom">
+                            <div><h3>{group.title}</h3><p>{group.description}</p></div>
+                            <div className="archive-count"><strong>{group.displayNumber}</strong><span>{group.displayUnit}</span></div>
+                          </div>
+                          <span className="archive-open">{expanded ? '×' : '+'}</span>
+                        </button>
+                        {expanded && (
+                          <div className="ai-group-detail">
+                            {group.items?.length ? (
+                              <div className="ai-image-grid">
+                                {group.items.map((item) => (
+                                  <a className="ai-image-item" key={item.src} href={item.src} target="_blank" rel="noreferrer">
+                                    <img src={item.src} alt={item.title} />
+                                    <span>{item.title}</span>
+                                  </a>
+                                ))}
+                              </div>
+                            ) : (
+                              <p className="ai-group-empty">作品整理中</p>
+                            )}
+                          </div>
+                        )}
+                      </Fragment>
+                    )
+                  })
+                ) : (
+                  activePortfolio.works.map((item, index) => {
+                    if (item.kind === 'video') return (
+                      <article className="media-work" key={item.src}>
+                        <video controls preload="metadata" playsInline src={item.src} />
+                        <div><span>{String(index + 1).padStart(2, '0')} · {item.tag}</span><h4>{item.title}</h4></div>
+                      </article>
+                    )
+                    if (item.kind === 'image') return (
+                      <a className="media-work" key={item.src} href={item.src} target="_blank" rel="noreferrer">
+                        <img src={item.src} alt={item.title} />
+                        <div><span>{String(index + 1).padStart(2, '0')} · {item.tag}</span><h4>{item.title}</h4></div>
+                      </a>
+                    )
+                    if (item.kind === 'pdf') return (
+                      <a className="media-work pdf-work" key={item.src} href={item.src} target="_blank" rel="noreferrer">
+                        <img src={item.cover} alt="" />
+                        <div className="pdf-badge">PDF</div>
+                        <div><span>{String(index + 1).padStart(2, '0')} · {item.tag}</span><h4>{item.title}</h4></div>
+                      </a>
+                    )
+                    return (
+                      <a className="social-work" key={item.platform} href={item.url} target="_blank" rel="noreferrer">
+                        <span>{String(index + 1).padStart(2, '0')} · {item.platform}</span>
+                        <strong>{item.metric}</strong><h4>{item.title}</h4><Arrow diagonal />
+                      </a>
+                    )
+                  })
+                )}
               </div>
             </div>
             </div>
@@ -348,8 +627,8 @@ function App() {
         <div className="strength-heading" data-reveal><h2 className="motion-heading">能力不是标签，<br />是解决问题的方式。</h2><p>RESEARCH / STRATEGY / EXECUTION</p></div>
         <div className="experience-group">
           <div className="experience-head" data-reveal>
-            <div><span>EXPERIENCE 01</span><h3>励展博览集团大中华区（上海励扩展览有限公司）</h3></div>
-            <div><strong>市场运营</strong><time>2026-04 — 2026-08</time></div>
+            <div><span>EXPERIENCE 01</span><h3>蔚来汽车（上海漕河泾总部）</h3></div>
+            <div><strong>市场运营</strong><time>2026-08 — 2026-11</time></div>
           </div>
           <div className="strength-grid motion-stagger">
             {strengths.slice(0, 3).map((item) => (
@@ -363,11 +642,26 @@ function App() {
         </div>
         <div className="experience-group">
           <div className="experience-head" data-reveal>
-            <div><span>EXPERIENCE 02</span><h3>上海八彦图信息科技有限公司（31会议）</h3></div>
+            <div><span>EXPERIENCE 02</span><h3>励展博览集团大中华区（上海励扩展览有限公司）</h3></div>
+            <div><strong>市场运营</strong><time>2026-04 — 2026-08</time></div>
+          </div>
+          <div className="strength-grid motion-stagger">
+            {strengths.slice(3, 6).map((item) => (
+              <article className="strength-card" key={item.no} data-reveal>
+                <div className="strength-no">{item.no}</div>
+                <div className="strength-icon" aria-hidden="true"><i /><i /></div>
+                <h3>{item.title}</h3><span>{item.en}</span><p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div className="experience-group">
+          <div className="experience-head" data-reveal>
+            <div><span>EXPERIENCE 03</span><h3>上海八彦图信息科技有限公司（31会议）</h3></div>
             <div><strong>市场运营</strong><time>2025-11 — 2026-02</time></div>
           </div>
           <div className="strength-grid motion-stagger">
-            {strengths.slice(3).map((item) => (
+            {strengths.slice(6).map((item) => (
               <article className="strength-card" key={item.no} data-reveal>
                 <div className="strength-no">{item.no}</div>
                 <div className="strength-icon" aria-hidden="true"><i /><i /></div>
@@ -384,10 +678,10 @@ function App() {
           <div className="section-display contact-display" aria-hidden="true">CONTACT</div>
           <p className="kicker">AVAILABLE FOR NEW OPPORTUNITIES</p>
           <h2 className="motion-heading">一起做点<br /><em>有影响力</em>的事。</h2>
-          <a className="contact-cta" href="mailto:19855959173@163.com?subject=%E6%9D%A5%E8%87%AA%E4%B8%AA%E4%BA%BA%E4%BD%9C%E5%93%81%E9%9B%86%E7%9A%84%E8%81%94%E7%B3%BB"><span>和我聊聊</span><Arrow diagonal /></a>
+          <ContactButton variant="footer" />
         </div>
         <div className="footer-bottom shell">
-          <span>© 2026 KONG YIXUAN</span><span>MARKETING · CONTENT · VISUAL</span><a href="#home">BACK TO TOP ↑</a>
+          <span>© 2026 KONG YIXUAN</span><span>MARKETING · CONTENT · VISUAL</span><a className="pill-action pill-top" href="#home"><span>BACK TO TOP</span><span aria-hidden="true">↑</span></a>
         </div>
       </footer>
     </main>
