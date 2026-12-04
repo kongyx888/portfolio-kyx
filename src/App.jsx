@@ -90,8 +90,18 @@ const portfolioCategories = [
         en: 'OTHER AI WORKS',
         cover: '/assets/cover-social-silver-v2.png',
         description: 'AI Skill 与创意实验作品。',
-        displayNumber: '—',
+        displayNumber: '01',
         displayUnit: 'WORKS',
+        items: [
+          {
+            kind: 'skill',
+            title: '把照片转化为迪士尼公主动画电影风格',
+            en: 'FAIRY TALE PHOTO · AI SKILL',
+            src: '/assets/ai-skill/fairy-tale-princess.jpg',
+            url: 'https://github.com/kongyx888/fairy-tale-photo',
+            description: '上传真人照片，重绘为迪士尼公主动画电影风格的三维童话画面，同时保留人物辨识度、服装与环境特征。',
+          },
+        ],
       },
     ],
   },
@@ -573,19 +583,36 @@ function App() {
                           <div className="ai-group-detail">
                             {group.items?.length ? (
                               <div className="ai-image-grid">
-                                {group.items.map((item) => (
-                                  item.kind === 'video' ? (
+                                {group.items.map((item) => {
+                                  if (item.kind === 'video') return (
                                     <article className="ai-video-item" key={item.src}>
                                       <video controls preload="metadata" playsInline src={item.src} />
                                       <div><span>{item.tag}</span><h4>{item.title}</h4></div>
                                     </article>
-                                  ) : (
+                                  )
+                                  if (item.kind === 'skill') return (
+                                    <article className="ai-skill-item" key={item.url}>
+                                      <a className="ai-skill-visual" href={item.src} target="_blank" rel="noreferrer" aria-label={`查看「${item.title}」效果图`}>
+                                        <img src={item.src} alt={item.title} />
+                                        <span>效果图 · EFFECT</span>
+                                      </a>
+                                      <div className="ai-skill-body">
+                                        <span className="ai-skill-tag">{item.en}</span>
+                                        <h4>{item.title}</h4>
+                                        <p>{item.description}</p>
+                                        <a className="ai-skill-link pill-action" href={item.url} target="_blank" rel="noreferrer">
+                                          <span>查看 Skill 仓库</span><Arrow diagonal />
+                                        </a>
+                                      </div>
+                                    </article>
+                                  )
+                                  return (
                                     <a className="ai-image-item" key={item.src} href={item.src} target="_blank" rel="noreferrer">
                                       <img src={item.src} alt={item.title} />
                                       <span>{item.title}</span>
                                     </a>
                                   )
-                                ))}
+                                })}
                               </div>
                             ) : (
                               <p className="ai-group-empty">作品整理中</p>
