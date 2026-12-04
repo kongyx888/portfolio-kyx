@@ -82,7 +82,7 @@ const portfolioCategories = [
         displayNumber: '01',
         displayUnit: 'VIDEOS',
         items: [
-          { kind: 'video', title: '韦斯安德森风圣诞短片', tag: 'AI FILM', src: '/assets/ai-video/wes-anderson-christmas.mp4' },
+          { kind: 'video', title: '韦斯安德森风圣诞短片', tag: 'AI FILM', src: '/assets/ai-video/wes-anderson-christmas-v2.mp4' },
         ],
       },
       {
