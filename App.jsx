@@ -91,7 +91,7 @@ const portfolioCategories = [
       {
         title: '其他AI作品',
         en: 'OTHER AI WORKS',
-        cover: '/assets/cover-social-silver-v2.png',
+        cover: '/assets/ai-skill/fairy-tale-princess.jpg',
         description: 'AI Skill 与创意实验作品。',
         displayNumber: '01',
         displayUnit: 'WORKS',
