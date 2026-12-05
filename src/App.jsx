@@ -19,7 +19,7 @@ const portfolioCategories = [
     displayNumber: '01',
     displayUnit: 'VIDEOS',
     description: '知识科普、行业数据、口播与氛围短片，从节奏设计到成片交付。',
-    cover: '/assets/cover-video-silver-v2.png',
+    cover: `${VIDEO_BASE}/assets/optimized/cover-video-silver-v2-opt.webp`,
     works: [
       { kind: 'video', title: '蔚来第三季度各省市终端销量', tag: 'DATA VISUAL', src: `${VIDEO_BASE}/assets/portfolio/video/nio-q3-regional-sales-h264.mp4` },
       { kind: 'video', title: '新能源库存电池现象科普', tag: 'EXPLAINER', src: `${VIDEO_BASE}/assets/portfolio/video/ev-battery-inventory-explainer-h264.mp4` },
@@ -39,14 +39,14 @@ const portfolioCategories = [
     displayNumber: '02',
     displayUnit: 'PHOTOS',
     description: '海报、宣传单、公众号封面与会展 EDM 的多场景视觉表达。',
-    cover: '/assets/portfolio/design/art-poster.jpg',
+    cover: `${VIDEO_BASE}/assets/portfolio/design/art-poster.jpg`,
     works: [
-      { kind: 'image', title: '艺术风海报', tag: 'POSTER', src: '/assets/portfolio/design/art-poster.jpg' },
-      { kind: 'image', title: '科技风海报', tag: 'POSTER', src: '/assets/portfolio/design/tech-poster.jpg' },
-      { kind: 'image', title: '商务风海报', tag: 'POSTER', src: '/assets/portfolio/design/business-poster.jpg' },
-      { kind: 'image', title: '商品宣传单', tag: 'FLYER', src: '/assets/portfolio/design/product-flyer.jpg' },
-      { kind: 'image', title: '公众号封面', tag: 'WECHAT', src: '/assets/portfolio/design/wechat-cover.png' },
-      { kind: 'pdf', title: '展会 EDM 邮件营销', tag: 'PDF · VIEW', src: '/assets/portfolio/design/exhibition-edm.pdf', cover: '/assets/portfolio/design/exhibition-edm-cover.png' },
+      { kind: 'image', title: '艺术风海报', tag: 'POSTER', src: `${VIDEO_BASE}/assets/portfolio/design/art-poster.jpg` },
+      { kind: 'image', title: '科技风海报', tag: 'POSTER', src: `${VIDEO_BASE}/assets/portfolio/design/tech-poster.jpg` },
+      { kind: 'image', title: '商务风海报', tag: 'POSTER', src: `${VIDEO_BASE}/assets/portfolio/design/business-poster.jpg` },
+      { kind: 'image', title: '商品宣传单', tag: 'FLYER', src: `${VIDEO_BASE}/assets/portfolio/design/product-flyer.jpg` },
+      { kind: 'image', title: '公众号封面', tag: 'WECHAT', src: `${VIDEO_BASE}/assets/portfolio/design/wechat-cover.png` },
+      { kind: 'pdf', title: '展会 EDM 邮件营销', tag: 'PDF · VIEW', src: `${VIDEO_BASE}/assets/portfolio/design/exhibition-edm.pdf`, cover: `${VIDEO_BASE}/assets/optimized/exhibition-edm-cover-opt.webp` },
     ],
   },
   {
@@ -57,30 +57,30 @@ const portfolioCategories = [
     displayNumber: '03',
     displayUnit: 'CASES',
     description: 'AI图片设计/AI视频制作/AI skill，用AIGC完成创意视觉表达和项目开发。',
-    cover: '/assets/cover-social-silver-v2.png',
+    cover: `${VIDEO_BASE}/assets/optimized/cover-social-silver-v2-opt.webp`,
     groups: [
       {
         title: '图片设计',
         en: 'IMAGE DESIGN',
-        cover: '/assets/ai-design/firefly-practical-cover.png',
+        cover: `${VIDEO_BASE}/assets/optimized/firefly-practical-cover-opt.webp`,
         description: 'AI 生成海报与视觉物料，覆盖车型营销与功能科普。',
         displayNumber: '08',
         displayUnit: 'POSTERS',
         items: [
-          { title: '蔚来ES8 15万销量海报 3', src: '/assets/ai-design/nio-es8-sales-3.jpg' },
-          { title: '2026小车市场销量对比', src: '/assets/ai-design/small-car-sales.jpg' },
-          { title: '萤火虫闪崽宣传图', src: '/assets/ai-design/firefly-mascot.jpg' },
-          { title: '蔚来ES8 15万销量海报 5', src: '/assets/ai-design/nio-es8-sales-5.jpg' },
-          { title: '蔚来ES8 15万销量海报 2', src: '/assets/ai-design/nio-es8-sales-2.jpg' },
-          { title: '城市驾驶功能图鉴', src: '/assets/ai-design/urban-driving.jpg' },
-          { title: '萤火虫「用了不烧心」海报', src: '/assets/ai-design/firefly-practical.jpg' },
-          { title: '蔚来ES8 海报', src: '/assets/ai-design/nio-es8-poster.jpg' },
+          { title: '蔚来ES8 15万销量海报 3', src: `${VIDEO_BASE}/assets/ai-design/nio-es8-sales-3.jpg` },
+          { title: '2026小车市场销量对比', src: `${VIDEO_BASE}/assets/ai-design/small-car-sales.jpg` },
+          { title: '萤火虫闪崽宣传图', src: `${VIDEO_BASE}/assets/ai-design/firefly-mascot.jpg` },
+          { title: '蔚来ES8 15万销量海报 5', src: `${VIDEO_BASE}/assets/ai-design/nio-es8-sales-5.jpg` },
+          { title: '蔚来ES8 15万销量海报 2', src: `${VIDEO_BASE}/assets/ai-design/nio-es8-sales-2.jpg` },
+          { title: '城市驾驶功能图鉴', src: `${VIDEO_BASE}/assets/ai-design/urban-driving.jpg` },
+          { title: '萤火虫「用了不烧心」海报', src: `${VIDEO_BASE}/assets/ai-design/firefly-practical.jpg` },
+          { title: '蔚来ES8 海报', src: `${VIDEO_BASE}/assets/ai-design/nio-es8-poster.jpg` },
         ],
       },
       {
         title: '视频制作',
         en: 'VIDEO PRODUCTION',
-        cover: '/assets/ai-video/wes-anderson-cover.jpg',
+        cover: `${VIDEO_BASE}/assets/ai-video/wes-anderson-cover.jpg`,
         description: 'AI 辅助视频制作，从脚本到成片交付。',
         displayNumber: '01',
         displayUnit: 'VIDEOS',
@@ -91,7 +91,7 @@ const portfolioCategories = [
       {
         title: '其他AI作品',
         en: 'OTHER AI WORKS',
-        cover: '/assets/ai-skill/fairy-tale-princess.jpg',
+        cover: `${VIDEO_BASE}/assets/ai-skill/fairy-tale-princess.jpg`,
         description: 'AI Skill 与创意实验作品。',
         displayNumber: '01',
         displayUnit: 'WORKS',
@@ -100,7 +100,7 @@ const portfolioCategories = [
             kind: 'skill',
             title: '把照片转化为迪士尼公主动画电影风格的AI Skill',
             en: 'FAIRY TALE PHOTO · AI SKILL',
-            src: '/assets/ai-skill/fairy-tale-princess.jpg',
+            src: `${VIDEO_BASE}/assets/ai-skill/fairy-tale-princess.jpg`,
             url: 'https://github.com/kongyx888/fairy-tale-photo',
             description: '上传真人照片，重绘为迪士尼公主动画电影风格的三维童话画面，同时保留人物辨识度、服装与环境特征。',
           },
@@ -473,7 +473,7 @@ function App() {
       </div>
       <section className="hero" id="home">
         <div className="hero-art" aria-hidden="true">
-          <img src="/assets/hero-liquid-v3.png" alt="" />
+          <img src={`${VIDEO_BASE}/assets/optimized/hero-liquid-v3-opt.webp`} alt="" />
         </div>
         <div className="hero-floaters" aria-hidden="true">
           <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
@@ -505,7 +505,7 @@ function App() {
         <div className="section-display" aria-hidden="true">ABOUT</div>
         <div className="about-grid">
           <div className="portrait-wrap" data-reveal>
-            <img className="motion-image" src="/assets/portrait-v2.jpg" alt="孔奕萱个人照片" />
+            <img className="motion-image" src={`${VIDEO_BASE}/assets/portrait-v2.jpg`} alt="孔奕萱个人照片" />
             <div className="portrait-caption"><span>BASED IN</span><strong>SHANGHAI</strong></div>
           </div>
           <div className="about-copy" data-reveal>
