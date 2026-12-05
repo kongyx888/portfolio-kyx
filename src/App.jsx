@@ -80,7 +80,7 @@ const portfolioCategories = [
       {
         title: '视频制作',
         en: 'VIDEO PRODUCTION',
-        cover: '/assets/cover-video-silver-v2.png',
+        cover: '/assets/ai-video/wes-anderson-cover.jpg',
         description: 'AI 辅助视频制作，从脚本到成片交付。',
         displayNumber: '01',
         displayUnit: 'VIDEOS',
