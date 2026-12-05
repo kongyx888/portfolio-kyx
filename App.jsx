@@ -21,9 +21,9 @@ const portfolioCategories = [
     description: '知识科普、行业数据、口播与氛围短片，从节奏设计到成片交付。',
     cover: '/assets/cover-video-silver-v2.png',
     works: [
-      { kind: 'video', title: '蔚来第三季度各省市终端销量', tag: 'DATA VISUAL', src: `${VIDEO_BASE}/assets/portfolio/video/nio-q3-regional-sales.mp4` },
-      { kind: 'video', title: '新能源库存电池现象科普', tag: 'EXPLAINER', src: `${VIDEO_BASE}/assets/portfolio/video/ev-battery-inventory-explainer.mp4` },
-      { kind: 'video', title: '萤火虫新车机游戏上线', tag: 'PRODUCT', src: `${VIDEO_BASE}/assets/portfolio/video/firefly-in-car-game.mp4` },
+      { kind: 'video', title: '蔚来第三季度各省市终端销量', tag: 'DATA VISUAL', src: `${VIDEO_BASE}/assets/portfolio/video/nio-q3-regional-sales-h264.mp4` },
+      { kind: 'video', title: '新能源库存电池现象科普', tag: 'EXPLAINER', src: `${VIDEO_BASE}/assets/portfolio/video/ev-battery-inventory-explainer-h264.mp4` },
+      { kind: 'video', title: '萤火虫新车机游戏上线', tag: 'PRODUCT', src: `${VIDEO_BASE}/assets/portfolio/video/firefly-in-car-game-h264.mp4` },
       { kind: 'video', title: '人物口播短视频 01', tag: 'TALKING HEAD', src: `${VIDEO_BASE}/assets/portfolio/video/talk-01.mp4` },
       { kind: 'video', title: '人物口播短视频 02', tag: 'TALKING HEAD', src: `${VIDEO_BASE}/assets/portfolio/video/talk-02.mp4` },
       { kind: 'video', title: '网感高考辅导视频', tag: 'EDUCATION', src: `${VIDEO_BASE}/assets/portfolio/video/exam-tutor.mp4` },
